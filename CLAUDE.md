@@ -22,16 +22,18 @@ La documentation et mes notes vivent dans un vault Obsidian (chemin dans .claude
 - Noms de fichiers en minuscules, avec tirets, sans accents ; le nom lisible va dans aliases. Propriété type obligatoire.
 - Liens internes en [[wikilinks]] uniquement. Toute nouvelle note est liée depuis au moins une note existante.
 - 03 Concepts : j'écris la définition avec mes mots. Tu peux créer la note, les exemples et les liens, mais laisse TODO(human) dans « Définition ».
-- 01 Journal : n'y écris que si je le demande, et ne réécris jamais une entrée existante.
-- ADR : un ADR accepté n'est jamais modifié. Toute nouvelle décision met à jour registre-des-decisions.md.
-
-## Synchronisation des ADR
-- Source de vérité : le vault (02 Projet/ADR/). docs/adr/ du dépôt en est une copie, dans un seul sens : vault → dépôt.
-- Seuls les ADR au statut « accepté » ou « remplacé » sont copiés, tels quels et sous le même nom (NNNN-titre-court.md). Le registre et les ADR « proposé » ou « abandonné » restent dans le vault.
-- Dès qu'un ADR passe à « accepté », ou qu'un ancien ADR passe à « remplacé » (remplace_par renseigné), mets à jour sa copie dans docs/adr/ dans la même session.
-- Ne modifie jamais un ADR directement dans docs/adr/. Si les deux versions diffèrent, signale-le-moi au lieu de choisir laquelle garder.
+- 01 Journal : n'y écris que si je le demande ou pendant /end-session, et seulement dans la note du jour. Garde mes idées et ma voix, n'invente rien.
 - Ne renomme, ne déplace et ne supprime aucune note : propose-le-moi, je le fais depuis Obsidian (qui met les liens à jour).
 - Ne touche jamais à .obsidian/.
+
+## ADR
+- Source de vérité : docs/adr/ du dépôt. J'écris les ADR ici, en anglais, à partir de docs/adr/template.md, nommés NNNN-short-title.md.
+- Pas de [[wikilinks]] dans les ADR (GitHub ne les affiche pas) : liens Markdown relatifs uniquement.
+- Un ADR accepté n'est jamais modifié, sauf status et superseded_by quand un nouvel ADR le remplace.
+- Copie dans un seul sens, dépôt → vault : chaque ADR est copié tel quel dans 02 Projet/ADR/ du vault, et registre-des-decisions.md est mis à jour. Ne modifie jamais les copies du vault directement.
+
+## Fin de session
+/end-session nettoie et met en forme ce qui a été produit pendant la session (ADR, journal, LEARNING_LOG.md, CHANGELOG.md) et synchronise les ADR. Il ne committe rien.
 
 ## Commandes
 - Infra : cd infra && terraform plan
