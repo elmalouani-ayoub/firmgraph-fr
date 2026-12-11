@@ -1,0 +1,59 @@
+# ── Secrets : ne jamais committer ─────────────────────────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.streamlit/secrets.toml
+
+# ── Données locales : trop lourdes, et pas à publier ──────
+data/
+*.parquet
+*.duckdb
+*.duckdb.wal
+
+# ── Python ────────────────────────────────────────────────
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# ── Terraform (à committer : .terraform.lock.hcl) ─────────
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfplan
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# ── dbt ───────────────────────────────────────────────────
+transform/target/
+transform/dbt_packages/
+transform/logs/
+transform/profiles.yml
+.user.yml
+
+# ── Paquets Lambda, journaux ──────────────────────────────
+*.zip
+*.log
+
+# ── Éditeurs, OS, outils ──────────────────────────────────
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+.claude/settings.local.json
