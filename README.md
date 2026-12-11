@@ -69,19 +69,25 @@ Structure cible ; les dossiers sont créés au fil des versions.
 firmgraph-fr/
 ├── README.md
 ├── CHANGELOG.md               # format Keep a Changelog
+├── LICENSE
+├── pyproject.toml             # racine du workspace uv : groupes explore, dev, dbt
+├── uv.lock  .python-version   # environnement figé
+├── .pre-commit-config.yaml    # ruff, détection de secrets, terraform fmt
 ├── docs/
 │   ├── architecture.md        # schéma, choix techniques et compromis
-│   ├── data-contracts.md      # schéma attendu de chaque source
-│   ├── rgpd.md                # périmètre des données et exclusions
+│   ├── data-contracts.md      # schéma attendu de chaque source, champs personnels exclus
+│   ├── rgpd.md                # périmètre des données, exclusions, emplacement des filtres
 │   ├── runbook.md             # procédures en cas d'incident
 │   └── adr/                   # Architecture Decision Records
+├── exploration/               # requêtes de profilage des sources (DuckDB)
 ├── infra/                     # Terraform
-│   ├── main.tf  variables.tf  outputs.tf  backend.tf
-│   └── modules/               # s3_lake, iam, lambda, stepfunctions, glue_athena, budgets
-├── ingestion/                 # package Python (uv, src layout)
+│   ├── bootstrap/             # bucket de l'état distant (appliqué une seule fois)
+│   ├── main.tf  variables.tf  outputs.tf  backend.tf  versions.tf
+│   └── modules/               # s3_lake, iam, budgets, glue_athena, lambda, network, ecs, stepfunctions
+├── ingestion/                 # package Python, membre du workspace (src layout)
 │   ├── pyproject.toml
 │   ├── src/firmgraph_ingest/
-│   │   ├── sirene.py  bodacc.py  wikidata.py  s3io.py  config.py
+│   │   ├── sirene.py  bodacc.py  wikidata.py  rgpd.py  s3io.py  config.py
 │   │   └── handlers/          # points d'entrée Lambda
 │   └── tests/                 # fixtures anonymisées, réponses d'API simulées
 ├── transform/                 # projet dbt
@@ -89,21 +95,26 @@ firmgraph-fr/
 │   ├── models/                # staging, intermediate, marts, exports
 │   ├── macros/                # dont validation Luhn des SIREN / SIRET
 │   ├── tests/
-│   └── seeds/                 # codes NAF, départements
-├── graph/
+│   ├── seeds/                 # codes NAF, départements
+│   └── Dockerfile             # image dbt pour ECS Fargate
+├── graph/                     # membre du workspace
+│   ├── pyproject.toml
 │   ├── schema.cypher          # contraintes et index
 │   ├── load.py                # chargement idempotent (MERGE / UNWIND)
 │   ├── queries/               # requêtes métier Cypher
 │   └── ontology/              # alignement W3C ORG, export SKOS / Turtle
 ├── orchestration/
 │   └── state_machine.asl.json # définition Step Functions
-├── app/                       # démo Streamlit
+├── app/                       # démo Streamlit, membre du workspace
 └── .github/workflows/         # ci.yml, sirene_monthly.yml, deploy.yml
 ```
 
 ## Commandes
 
 ```bash
+# Environnement Python (depuis la racine du dépôt)
+uv sync --all-groups
+
 # Infrastructure
 cd infra && terraform plan
 

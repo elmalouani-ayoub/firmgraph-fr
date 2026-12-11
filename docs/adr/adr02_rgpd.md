@@ -1,0 +1,2 @@
+11/15/2026: 
+Now I'm still exploring, but somehting I'll establish moving forward is to filter since the start before tha parquet land in the /raw to remove the individual entrepreneurs... and that's something that extands to BODACC too, and that's why the graph keepts the UBOs out otherwise I'll be exposing identifiable people.
