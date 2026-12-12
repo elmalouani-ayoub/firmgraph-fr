@@ -57,3 +57,6 @@ transform/profiles.yml
 Thumbs.db
 desktop.ini
 .claude/settings.local.json
+
+.claude/
+CLAUDE.md
